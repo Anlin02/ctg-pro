@@ -121,7 +121,7 @@ export default function ManualEntryPage() {
       const featureValues = fields.map(field => parseFloat(formData[field.key]))
 
       // 2. Call the API service
-      const result = await analysisService.submitManualEntry(featureValues)
+      const result = await analysisService.submitManualEntry(featureValues, patientName, patientId)
 
       // 3. Store patient info and result for the next page
       const resultData = { ...result, patientName, patientId }
